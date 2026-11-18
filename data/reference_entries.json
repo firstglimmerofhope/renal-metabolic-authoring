@@ -1,0 +1,82 @@
+{
+  "schema_version": "0.1",
+  "sources": {
+    "KDIGO_2022_QRG": {
+      "title": "KDIGO 2022 Diabetes Guideline Quick Reference Guide",
+      "url": "https://kdigo.org/wp-content/uploads/2023/03/KDIGO-2022-Diabetes-Guideline-Quick-Reference-Guide.pdf",
+      "registration": "manual",
+      "document_hash": null
+    },
+    "KDIGO_2024_CKD_EXEC": {
+      "title": "Executive summary of the KDIGO 2024 CKD Guideline",
+      "url": "https://kdigo.org/wp-content/uploads/2017/02/KDIGO-2024-CKD-Guideline-Executive-Summary.pdf",
+      "registration": "manual_from_project_handoff",
+      "document_hash": null
+    }
+  },
+  "entries": [
+    {
+      "reference_id": "RM_REF_001",
+      "source_id": "KDIGO_2022_QRG",
+      "locator": "Chapter 4 / Metformin",
+      "evidence_kind": "registered_quote",
+      "evidence_text": "Metformin should be discontinued when eGFR <30 ml/min/1.73 m2.",
+      "population_scope": {
+        "diseases": ["T2D", "CKD"],
+        "medication_context": "currently_taking_metformin"
+      },
+      "condition": {
+        "kind": "numeric",
+        "field": "egfr",
+        "operator": "<",
+        "value": 30,
+        "unit": "mL/min/1.73m2"
+      },
+      "action": "discontinue_metformin",
+      "representation": "threshold_candidate",
+      "runtime_status": "not_exported",
+      "clinical_review": "not_performed"
+    },
+    {
+      "reference_id": "RM_REF_002",
+      "source_id": "KDIGO_2022_QRG",
+      "locator": "Chapter 4 / Metformin",
+      "evidence_kind": "registered_quote",
+      "evidence_text": "Increase monitoring when eGFR <60 ml/min/1.73 m2 and consider adjusting dose as needed.",
+      "population_scope": {
+        "diseases": ["T2D", "CKD"],
+        "medication_context": "currently_taking_metformin"
+      },
+      "condition": {
+        "kind": "numeric",
+        "field": "egfr",
+        "operator": "<",
+        "value": 60,
+        "unit": "mL/min/1.73m2"
+      },
+      "action": "increase_monitoring_and_consider_dose_adjustment_as_needed",
+      "representation": "review_only",
+      "runtime_status": "not_exported",
+      "clinical_review": "not_performed"
+    },
+    {
+      "reference_id": "RM_REF_003",
+      "source_id": "KDIGO_2024_CKD_EXEC",
+      "locator": "Table 1 / Practice Point 1.1.3.2",
+      "evidence_kind": "registered_paraphrase",
+      "evidence_text": "Do not infer chronicity from a single abnormal eGFR or ACR result.",
+      "population_scope": {
+        "diseases": ["suspected_CKD"],
+        "medication_context": "not_applicable"
+      },
+      "condition": {
+        "kind": "temporal_context",
+        "statement": "single_abnormal_egfr_or_acr_does_not_establish_chronicity"
+      },
+      "action": "do_not_infer_chronicity_from_single_abnormal_result",
+      "representation": "unsupported_temporal",
+      "runtime_status": "not_exported",
+      "clinical_review": "not_performed"
+    }
+  ]
+}
